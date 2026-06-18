@@ -1,7 +1,6 @@
 import { Outfit, DM_Serif_Display } from "next/font/google";
 import "./globals.css";
-import Navbar from "../../components/Navbar";
-import Footer from "../../components/Footer";
+import LayoutWrapper from "./LayoutWrapper";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -21,12 +20,7 @@ export default function RootLayout({ children }) {
       className={`${outfit.variable} ${dmSerif.variable}`}
     >
       <body>
-        {" "}
-        <Navbar />
-        <main className="min-h-screen max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          {children}
-        </main>
-        <Footer />
+        <LayoutWrapper>{children}</LayoutWrapper>
       </body>
     </html>
   );
